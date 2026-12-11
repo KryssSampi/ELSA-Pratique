@@ -1,27 +1,33 @@
-# ELSA - Test de pratique (Algonquin College)
+# ELSA - Test de pratique
 
-Site statique sans dependance : ouvrir index.html suffit. Aucun build, aucun serveur.
+Site statique d'entraînement indépendant, en français, pour les parties Reading et Writing. Il s'ouvre directement dans un navigateur et ne nécessite ni installation, ni dépendance, ni compilation.
 
-## Deploiement GitHub Pages
-1. Creer un depot, y envoyer le contenu du zip a la racine.
-2. Settings > Pages > Source : "Deploy from a branch", branche main, dossier / (root).
-3. Le questionnaire est disponible sur https://<utilisateur>.github.io/<depot>/
+**[Visiter le site](https://krysssampi.github.io/ELSA-Pratique/)**
 
-## Fonctionnement
-- Reading : 4 categories (texte litteraire, paire de textes, deux series de textes courts).
-- Writing : 5 categories (un texte chacune). Navigation libre entre categories d'une partie ; pas de retour au Reading une fois le Writing commence.
-- Chronometre 0 a 2 h, orange a partir de 1 h 45, rouge au-dela de 2 h. Indicatif : pas de soumission automatique, aucun effet sur le score. Reporte dans le recapitulatif.
-- Textes, questions et choix melanges a chaque fois.
-- Avis en pop-up apres "Commencer" (bouton "J'ai lu et compris") ; le chronometre demarre apres.
-- Avertissement rouge entre les deux parties, et note de bas de recapitulatif.
-- Test recommencable a volonte, sans historique ni numerotation des essais.
+[![GitHub Pages](https://img.shields.io/github/deployments/KryssSampi/ELSA-Pratique/github-pages?label=GitHub%20Pages&logo=github)](https://krysssampi.github.io/ELSA-Pratique/)
+[![Dernière version](https://img.shields.io/github/v/release/KryssSampi/ELSA-Pratique?label=version)](https://github.com/KryssSampi/ELSA-Pratique/releases)
+[![Site statique](https://img.shields.io/badge/site-statique-blue)](https://github.com/KryssSampi/ELSA-Pratique)
+
+## Présentation
+
+- **Reading** : 20 questions réparties en quatre catégories (texte littéraire, paire de textes et deux séries de textes courts).
+- **Writing** : 25 questions réparties en cinq catégories.
+- Textes, questions et choix mélangés à chaque essai.
+- Navigation entre les catégories d'une même partie ; le Reading n'est plus accessible une fois le Writing commencé.
+- Chronomètre indicatif de deux heures, sans soumission automatique ni effet sur le score.
+- Correction détaillée, explications et score estimé sur 400 pour chaque partie.
+- Essais recommençables ; aucun historique n'est conservé.
+
+## Utilisation
+
+Ouvrir [`index.html`](./index.html) dans un navigateur moderne. Le site peut aussi être servi depuis n'importe quel hébergement statique.
 
 ## Modifier les questions
-Tout est dans assets/data.js (stimuli + questions rattachees par `s`).
+
+Les textes, questions, choix de réponse et explications se trouvent dans [`assets/data.js`](./assets/data.js). L'application et sa logique de notation sont dans [`assets/app.js`](./assets/app.js) ; les styles sont dans [`assets/style.css`](./assets/style.css).
 
 ## Notation
-Chaque partie (Reading, Writing) est notee sur 400. Chaque question a une difficulte (1 facile, 2 moyenne, 3 difficile,
-table DIFF en bas de assets/data.js, estimation de l'auteur, modifiable) et un poids (x1, x1.5, x2, constante WEIGHTS
-dans assets/app.js). Score = poids des bonnes reponses / poids total x 400. Note de passage : 300 sur 400 dans chacune
-des deux parties, sans addition (constantes MAX et PASS). Ce seuil et ces poids sont propres a cet outil
-d'entrainement, ils ne sont pas officiels. Le vrai ELSA est adaptatif et sa ponderation n'est pas publique.
+
+Chaque partie est notée séparément sur 400 ; le seuil de réussite de cet outil est de 300 sur 400 dans chacune. Les poids estimés sont ×1 (facile), ×1,5 (moyenne) et ×2 (difficile). Le chronomètre n'influence pas le score.
+
+**Important :** cet outil est indépendant et n'est affilié ni à Algonquin College ni au College Board. Il ne reproduit pas le test ELSA officiel : celui-ci est adaptatif et sa pondération n'est pas publique. Les difficultés, poids et seuil de réussite de ce site sont des estimations propres à l'outil d'entraînement et ne sont pas officiels.
